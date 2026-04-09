@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crayon Shinchan - The Naughtiest Boy in Town</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Helvetica Rounded', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fef9e7;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-logo {
+            max-width: 600px;
+            width: 90%;
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            color: #fff;
+            text-shadow: 3px 3px 0 #e74c3c;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 1rem auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .game-banner {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            margin: 1rem 0;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: #fff;
+            font-weight: bold;
+            text-shadow: 2px 2px 0 #e74c3c;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .characters-section {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .characters-section h2 {
+            color: #e74c3c;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            border-bottom: 3px solid #ffd93d;
+            padding-bottom: 0.5rem;
+        }
+
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .character-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 3px solid #ffd93d;
+        }
+
+        .character-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .character-card img {
+            width: 180px;
+            height: 220px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+
+        .character-card h3 {
+            color: #e74c3c;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .character-card p {
+            font-size: 0.95rem;
+            color: #34495e;
+        }
+
+        .form-section {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .form-section h3 {
+            color: #e74c3c;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.05rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid #ffd93d;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #fffdf5;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-group label {
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #ff6b6b 0%, #e74c3c 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(231, 76, 60, 0.4);
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: #ffd93d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .tagline {
+                font-size: 1.2rem;
+            }
+            .characters-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="assets/shinchan" alt="Crayon Shinchan Logo" class="header-logo">
+        <p class="tagline">THE NAUGHTIEST BOY IN TOWN</p>
+
+        <div class="video-container">
+            <video controls poster="assets/shinchan.gif">
+                <source src="#" type="video/mp4">
+                您的浏览器不支持HTML5视频播放
+            </video>
+        </div>
+
+        <img src="assets/shinchan-coal-town-poster.jpg" alt="Shinchan" class="game-banner">
+        <p style="color: #fff; font-size: 1.1rem; margin-top: 1rem;">Available on: Nintendo Switch and Windows PC</p>
+    </header>
+
+    <div class="container">
+        <section class="characters-section">
+            <h2>The Characters</h2>
+            <div class="characters-grid">
+                <div class="character-card">
+                    <img src="assets/character-shinchan.png" alt="Shinnosuke Nohara">
+                    <h3>Shinnosuke Nohara (Shinchan)</h3>
+                    <p>The mischievous 5-year-old protagonist known for his hilarious antics, love of choco chips, and iconic butt dance.</p>
+                </div>
+                <div class="character-card">
+                    <img src="assets/character-shiro.png" alt="Shiro">
+                    <h3>Shiro</h3>
+                    <p>The Nohara family's beloved white dog, small, fluffy, and often the most sensible member of the household.</p>
+                </div>
+                <div class="character-card">
+                    <img src="assets/character-misae.webp" alt="Misae Nohara">
+                    <h3>Misae Nohara (Mom)</h3>
+                    <p>Shinchan's short-tempered but loving mother, always trying to keep her chaotic family in line.</p>
+                </div>
+                <div class="character-card">
+                    <img src="assets/character-hiroshi.webp" alt="Hiroshi Nohara">
+                    <h3>Hiroshi Nohara (Dad)</h3>
+                    <p>The laid-back father who works at a company, enjoys his evening beer, and loves his family deeply.</p>
+                </div>
+                <div class="character-card">
+                    <img src="assets/character-himawari.png" alt="Himawari Nohara">
+                    <h3>Himawari Nohara (Sister)</h3>
+                    <p>The youngest of the Noharas, who loves shiny objects and brand-name goods, with the same sideways smile as Shinchan.</p>
+                </div>
+                <div class="character-card">
+                    <img src="assets/character-toru-kazama.webp" alt="Toru Kazama">
+                    <h3>Toru Kazama</h3>
+                    <p>The smart and responsible friend of Shinchan, often the voice of reason in the group, but easily flustered.</p>
+                </div>
+                <div class="character-card">
+                    <img src="assets/character-masao-sato.webp" alt="Masao Sato">
+                    <h3>Masao Sato</h3>
+                    <p>The timid and kind-hearted member of the group, known for his love of drawing and easily being scared.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h3>Who's your favorite?</h3>
+            <form action="#" method="post">
+                <div class="form-group">
+                    <label for="fav-char">Who's your favorite character?</label>
+                    <input type="text" id="fav-char" name="fav-char" placeholder="Shinchan" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="other-char">Character not in the list? Write their name below:</label>
+                    <input type="text" id="other-char" name="other-char" placeholder="Enter character name">
+                </div>
+
+                <div class="form-group">
+                    <label for="like-reason">Why do you like this character?</label>
+                    <textarea id="like-reason" name="like-reason" placeholder="State your reasons in a couple of lines..." required></textarea>
+                </div>
+
+                <hr style="margin: 2rem 0; border: 1px solid #ffd93d;">
+                <h3 style="text-align: left; font-size: 1.5rem; margin-bottom: 1rem;">Tell us a bit more about yourself</h3>
+
+                <div class="form-group">
+                    <label for="name">Your Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Gender:</label>
+                    <div class="radio-group">
+                        <input type="radio" id="male" name="gender" value="male">
+                        <label for="male">Male</label>
+                        <input type="radio" id="female" name="gender" value="female">
+                        <label for="female">Female</label>
+                        <input type="radio" id="other" name="gender" value="other">
+                        <label for="other">Other</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Your Date of Birth:</label>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Your Email:</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+    </div>
+
+    <footer>
+        <img src="assets/shinchan" alt="Shinchan Banner" style="max-width: 800px; width: 90%; margin-bottom: 1rem;">
+        <p>&copy; 2025 Crayon Shinchan Fan Site</p>
+        <p>Get in touch with us: <a href="mailto:shinchan-lovers@justlearninghtml.com">shinchan-lovers@justlearninghtml.com</a></p>
+    </footer>
+
+</body>
+</html>
